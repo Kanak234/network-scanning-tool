@@ -1,0 +1,25 @@
+name: Repository Guard
+
+on:
+  push:
+    branches: [ "main", "master", "prod-hardening" ]
+  pull_request:
+    branches: [ "main", "master" ]
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+
+    - name: Verify repository integrity
+      run: |
+        test -f kns_scanner.py
+        test -f pyproject.toml
+        test -f README.md
+        test -f LICENSE
+        test -f SECURITY.md
+        test -f CHANGELOG.md
+        test -f tests/test_scanner.py
+        test -f tests/test_scanner_extended.py
+        echo "Integrity check passed."

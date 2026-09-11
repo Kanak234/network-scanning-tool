@@ -1,0 +1,28 @@
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Testing & Coverage
+.pytest_cache/
+.coverage
+coverage/
+htmlcov/
+
+# Typing & Linters
+.mypy_cache/
+.ruff_cache/
+
+# Packaging & Distribution
+build/
+dist/
+*.egg-info/
+*.egg
+.eggs/
+
+# IDE & Editor Settings
+.idea/
+.vscode/
+*.swp
+*.swo
+.claude/
